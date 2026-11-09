@@ -9,8 +9,9 @@ projects/<project>.md, whose frontmatter says who it is for and who commissions 
 always the same, and its state (active, on hold or closed); and in the body, the goal, who is involved,
 the milestones and two fixed sections: "Status and next step", at the top, in two lines, and
 "Decisions", at the bottom, a table with date, what was decided, why and by whom, which only grows (a
-decision that changes is not deleted: the one that replaces it is added). When a project has files,
-create its folder projects/<project>/
+decision that changes is not deleted: the one that replaces it is added). Each decision states its
+origin: whether I said it, I confirmed it or it is a deduction of yours, which stays pending until
+confirmed. When a project has files, create its folder projects/<project>/
 with two subfolders: sources/ for what we receive (proposals, specifications, manuals, minutes) and
 deliverables/ for what we produce. Deliverables carry the version in the name (-v1, -v2...),
 are never overwritten, and deliverables/index.md is their register: version, date, what changed and who

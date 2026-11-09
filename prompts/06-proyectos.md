@@ -9,8 +9,9 @@ proyectos/<proyecto>.md, que dice en el frontmatter para quién es y quién lo c
 siempre coinciden, y su estado (activo, en espera o cerrado); y en el cuerpo, el objetivo, quién
 interviene, los hitos y dos apartados fijos: "Estado y siguiente paso", arriba, en dos líneas, y
 "Decisiones", abajo, una tabla con fecha, qué se decidió, por qué y quién, que solo crece (una
-decisión que cambia no se borra: se añade la que la sustituye). Cuando un proyecto tenga ficheros,
-crea su carpeta proyectos/<proyecto>/
+decisión que cambia no se borra: se añade la que la sustituye). Cada decisión dice su origen: si
+la dije yo, si la confirmé o si es una deducción tuya, que queda pendiente de confirmar. Cuando un
+proyecto tenga ficheros, crea su carpeta proyectos/<proyecto>/
 con dos subcarpetas: fuentes/ para lo que nos llega (propuestas, especificaciones, manuales, actas) y
 entregables/ para lo que generamos. Los entregables llevan la versión en el nombre (-v1, -v2...),
 nunca se sobrescriben, y entregables/index.md es su registro: versión, fecha, qué cambió y a quién

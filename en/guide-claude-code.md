@@ -264,10 +264,15 @@ invoices. The prompt is in [`prompts/06-projects.md`](prompts/06-projects.md).
 Each page declares its **state** in the header —`active`, `on hold` or `closed`— and carries two fixed sections:
 **"Status and next step"** at the top, in two lines, and **"Decisions"** at the bottom, a table with date, what was
 decided, why and by whom, which **only grows**: a decision that changes is not deleted, the one that replaces it is
-added. The catalog groups the projects by state and flags the ones without one. A closed project **does not move
+added. Each decision states its **origin** —you said it, you confirmed it, or it is a deduction, which stays pending
+until confirmed— so that nobody attributes to you what you did not say. The catalog groups the projects by state and flags the ones without one. A closed project **does not move
 folder**, because the links would break: the field is enough. And when a project outgrows a single page, the status
 and the decisions become files of their own, `status.md` and `decisions.md`, next to the page, and the folder carries
 its own working rules. **Only in that project**: a status repeated in three places ends up drifting out of sync.
+
+If the project has **code**, it lives in its folder, `projects/<project>/code/`, with its repository. Outside goes
+only what can be rebuilt *(virtual environments, dependencies, container volumes)* and **secrets, in a profile
+folder that is not synced**. That way the code travels with the base and there is never a single copy on one computer.
 
 > 💡 **Before a deliverable, ask for a sketch** and approve it: fixing an outline takes a minute; redoing a
 > presentation, an afternoon.
@@ -294,13 +299,15 @@ before deciding.
 ### The hooks
 
 Claude Code lets you hook a script to moments in the session. Three are enough so that what always gets forgotten
-doesn't get forgotten:
+doesn't get forgotten; if you work from more than one computer or have scheduled tasks, add the last two:
 
 | When | What it does |
 |---|---|
 | **When each response ends** | Regenerates the views if needed, warns if there are changes not noted in the log (or, if you keep a handoff log, no entry for today), looks for passwords that slipped in and checks that no `.md` file is left empty |
 | **Before writing a file** | Prevents editing the generated views by hand |
 | **After each action that writes** | Compares the size of the `.md` and JSON files with the previous snapshot and warns at that moment if any has been emptied, has shrunk to less than half or has disappeared |
+| **When the session starts** | Leaves a **lock** with the computer and the time, warns if another session is alive and runs the **watchdog** for the scheduled tasks |
+| **When the session ends** | Removes the lock |
 
 The prompt for Claude to set them up is in [`prompts/04-hooks-claude-code.md`](prompts/04-hooks-claude-code.md).
 They are configured in `.claude\settings.local.json`, inside the folder itself, in this form:
@@ -308,10 +315,23 @@ They are configured in `.claude\settings.local.json`, inside the folder itself, 
 ```json
 {
   "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command",
+                     "command": "cd \"C:/path/to/your/base\" && py _tools/session_lock.py start",
+                     "timeout": 40 } ] }
+    ],
     "Stop": [
       { "hooks": [ { "type": "command",
                      "command": "cd \"C:/path/to/your/base\" && py _tools/session_close.py",
-                     "timeout": 120 } ] }
+                     "timeout": 120 },
+                   { "type": "command",
+                     "command": "cd \"C:/path/to/your/base\" && py _tools/session_lock.py beat",
+                     "timeout": 20 } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command",
+                     "command": "cd \"C:/path/to/your/base\" && py _tools/session_lock.py close",
+                     "timeout": 20 } ] }
     ],
     "PreToolUse": [
       { "matcher": "Write|Edit",
@@ -334,6 +354,9 @@ the Microsoft Store shortcut, which runs nothing and fails without saying anythi
 weeks without running without anyone noticing. You review them by typing `/hooks` in Claude Code, and **it is worth
 running a real test**: empty a test `.md` file on purpose and check that the warning shows up.
 
+> ⚠️ **Claude cannot change its own configuration.** If it is denied when you ask it to hook things up, have it give
+> you the block and paste it yourself into `.claude/settings.local.json`. It is a protection, not a fault.
+
 ### Writing without losing data
 
 One rule for the base's scripts: **none of them opens a document for writing before it has read it**. In Python,
@@ -348,6 +371,10 @@ been emptied. The cloud's version history is still the safety net, but this way 
 In the Claude desktop app you can schedule tasks. The one that pays off most is **regenerating the views
 every night and warning only if there is something new**. Always end the instruction with "if there is nothing, do nothing":
 otherwise it ends up being noise.
+
+And have every task **leave a heartbeat**: one line when it starts and another when it ends, in a register in the
+folder. With a catalog of what must run, how often and with what limit, a **watchdog** warns at the start of the
+session about what did not run, what hung and what ended with an error. A task that fails does not warn you by itself.
 
 ## 9. If you work from more than one computer
 
@@ -368,6 +395,11 @@ And one rule: **never two sessions open at the same time on two computers.** If 
 same time, the sync service keeps one and creates another with the computer's name attached. The handoff log prompt is in
 [`prompts/05-handoff.md`](prompts/05-handoff.md).
 
+A **session lock** keeps watch: at start-up, the session notes in the folder which computer holds it and since when,
+and warns if another one is alive. **It warns and does not block**: a forgotten lock *(a computer switched off with the
+session open)* must not leave anyone unable to work, and after a few hours without a signal it is treated as
+abandoned. The prompt is at the end of [`prompts/04-hooks-claude-code.md`](prompts/04-hooks-claude-code.md).
+
 ## 10. Security and privacy
 
 - **Passwords, keys and tokens: never in the base.** They go in the password manager. The base can say where they are,
@@ -378,6 +410,10 @@ same time, the sync service keeps one and creates another with the computer's na
   information that must not be pasted.
 - **Read what Claude asks to run before you accept it.** Claude Code asks for permission to run commands; don't approve
   them blindly.
+- **Before anything goes out, a filter.** If there are things that must not appear in what you deliver *(a client, a
+  reserved project, amounts)*, note them in a list —which is confidential in itself— and have a script **prevent them
+  from being written** into the deliverables folder. A list does not see what is said in other words: for that, a
+  reviewer subagent that reads the deliverable before it is sent and **only warns**.
 - **If you use a cloud with version history**, whatever breaks can be recovered. But for that very reason, whatever must not
   remain anywhere must never be written in the folder: even if you delete it, it stays in the history.
 
@@ -406,3 +442,7 @@ Real failures in a base like this one. None of them raised an error: they all sh
 | A script opened an index for writing before reading it, emptied it and nobody noticed for a week; the cloud's version history saved it | Changes in bulk go through a utility that reads first and refuses to empty, and a hook warns at that moment |
 | The hooks had not been running for weeks: they called `python`, which on that Windows was the store shortcut and failed without saying anything | Call them with `py` and check with `/hooks` that they really run |
 | What repeats was in no calendar: the yearly closings and the monthly mailings lived in someone's memory | A register of what recurs and an annual calendar, month by month |
+| On the same day there were two sessions open on two computers, even though the rule was written down | A session lock that warns at start-up if another one is alive |
+| A scheduled task stayed "in progress" and nobody saw it | Every task leaves a heartbeat when it starts and when it ends, and a watchdog warns about anything late or hung |
+| A proposal from the assistant ended up written as the person's decision | Each decision states its origin: said, confirmed or deduced |
+| A project's code lived outside the folder: on the other computer it was not there and there was only one copy | The code, in the project's folder; outside, only what can be rebuilt and the secrets |

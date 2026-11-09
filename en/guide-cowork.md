@@ -849,7 +849,7 @@ projects/
 | **The originals folder, for what cuts across** | Contracts and invoices stay there; a project's files, in its folder |
 | **The folder, only when needed** | A small project is a single document; the folder comes with the first files, and the page is split if it goes past about 400 lines |
 | **The state, in the page header** | `active`, `on hold` or `closed`: the catalog groups the projects by state and flags the ones without one |
-| **Status and decisions, with a fixed shape** | "Status and next step" at the top, in two lines; "Decisions" at the bottom, a table with date, what, why and by whom that only grows: a decision that changes is not deleted, the one that replaces it is added |
+| **Status and decisions, with a fixed shape** | "Status and next step" at the top, in two lines; "Decisions" at the bottom, a table with date, what, why and by whom that only grows: a decision that changes is not deleted, the one that replaces it is added. Each decision states its **origin**: you said it, you confirmed it, or it is a deduction, which stays pending until confirmed |
 | **A closed project does not move folder** | The links would break: the state field is enough |
 
 When a project outgrows a single page, the status and the decisions become files of their own, `status.md` and
@@ -865,8 +865,9 @@ projects/<project>.md, whose frontmatter says who it is for and who commissions 
 always the same, and its state (active, on hold or closed); and in the body, the goal, who is involved,
 the milestones and two fixed sections: "Status and next step", at the top, in two lines, and
 "Decisions", at the bottom, a table with date, what was decided, why and by whom, which only grows (a
-decision that changes is not deleted: the one that replaces it is added). When a project has files,
-create its folder projects/<project>/
+decision that changes is not deleted: the one that replaces it is added). Each decision states its
+origin: whether I said it, I confirmed it or it is a deduction of yours, which stays pending until
+confirmed. When a project has files, create its folder projects/<project>/
 with two subfolders: sources/ for what we receive (proposals, specifications, manuals, minutes) and
 deliverables/ for what we produce. Deliverables carry the version in the name (-v1, -v2...),
 are never overwritten, and deliverables/index.md is their register: version, date, what changed and who
@@ -963,6 +964,9 @@ Instruction:  Review the base following health-check.md and give me a report, or
 >    to tell you there is nothing new.
 > 2. Start with **manual frequency** and run it by hand once. If the result is what you expected,
 >    then you give it a schedule.
+> 3. **Make every task leave a trace.** Ask it to write a line in a register in the folder when it
+>    starts and when it ends, and have the health check warn about any task that has gone quiet for too
+>    long: a task that hangs does not warn you by itself.
 
 ---
 
@@ -1082,7 +1086,8 @@ Only **the last ten** are kept: anything older is already in the log. And two us
    you when documents have been touched and the handoff log has no entry for the day.
 2. **Never two sessions at once on two computers.** If both write the same file almost at the same
    time, the sync service keeps one and creates a copy with the computer's name
-   *(`log-MYLAPTOP.md`)*.
+   *(`log-MYLAPTOP.md`)*. If you use Claude Code, a **session lock** warns you at start-up that another one is
+   open *(it is in the Claude Code guide)*.
 
 ### The prompt
 
@@ -1218,3 +1223,27 @@ warning that never fires does not prove that all is well.
 Expiries were, but the yearly closings and the monthly mailings lived in someone's memory. → **A register of
 what recurs and an annual calendar, month by month**: they are seen in time and do not depend on someone
 remembering.
+
+**20. Two sessions open at once, again.**
+The one-session rule was written down and it still failed: on the same day work was done on two computers, each with
+its own session open. That time there was no conflicted copy, but with code and repositories inside the folder the
+damage can be greater. → **A session lock**: at start-up, the session notes in the folder which computer holds it and
+since when, and warns if another live one was already there. **It warns and does not block**: a forgotten lock must not
+leave anyone unable to work.
+
+**21. A scheduled task stopped halfway and nobody saw it.**
+It was launched, it stayed "in progress" waiting for a permission, and it stayed that way. No task warns you about
+what it does not do. → **Every task leaves a heartbeat when it starts and when it ends**, a catalog says what must run,
+how often and with what limit, and a **watchdog** warns at the start of the session about anything late, hung or
+finished with an error.
+
+**22. A proposal from the assistant ended up written as your decision.**
+The assistant proposed a formula, it was discussed, and in the summary it appeared as what you had decided, without
+you having said it in your own words. → **Each decision states its origin**: you said it, you confirmed it, or it is a
+deduction, which stays pending until you confirm it.
+
+**23. Anything useful kept outside the folder does not travel.**
+A project's code lived in another folder on the computer: from the other computer it was not there, and there was
+only one copy. → **A project's code lives in the project's folder**; outside goes only what can be rebuilt
+*(environments, dependencies)* and **secrets, which never go into the synced cloud**. And with a repository inside the
+synced folder, one session at a time stops being a piece of advice.

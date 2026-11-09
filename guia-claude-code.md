@@ -264,11 +264,17 @@ está en [`prompts/06-proyectos.md`](prompts/06-proyectos.md).
 
 Cada ficha declara en la cabecera su **estado** —`activo`, `en espera` o `cerrado`— y lleva dos apartados fijos:
 **«Estado y siguiente paso»** arriba, en dos líneas, y **«Decisiones»** abajo, una tabla con fecha, qué se decidió,
-por qué y quién, que **solo crece**: una decisión que cambia no se borra, se añade la que la sustituye. El
+por qué y quién, que **solo crece**: una decisión que cambia no se borra, se añade la que la sustituye. Cada
+decisión dice su **origen** —la dijiste, la confirmaste o es una deducción, que queda pendiente de confirmar— para
+que nadie te atribuya lo que no dijiste. El
 catálogo agrupa los proyectos por estado y marca los que no lo tienen. Un proyecto cerrado **no se mueve de
 carpeta**, porque se romperían los enlaces: le basta el campo. Y cuando un proyecto desborda una ficha, el estado y
 las decisiones pasan a ser ficheros propios, `estado.md` y `decisiones.md`, junto a la ficha, y la carpeta lleva sus
 propias reglas de trabajo. **Solo en ese proyecto**: el estado repetido en tres sitios acaba desincronizándose.
+
+Si el proyecto tiene **código**, vive en su carpeta, `proyectos/<proyecto>/codigo/`, con su repositorio. Fuera solo
+va lo que se reconstruye *(entornos virtuales, dependencias, volúmenes de contenedores)* y **los secretos, en una
+carpeta del perfil que no se sincroniza**. Así el código viaja con la base y no queda una única copia en un solo equipo.
 
 > 💡 **Antes de un entregable, pide un boceto** y valídalo: corregir un esquema cuesta un minuto; rehacer una
 > presentación, una tarde.
@@ -295,13 +301,15 @@ decidir.
 ### Los hooks
 
 Claude Code permite enganchar un script a momentos de la sesión. Con tres basta para que no se olvide lo que siempre se
-olvida:
+olvida; si trabajas desde más de un equipo o tienes tareas programadas, añade los dos últimos:
 
 | Cuándo | Qué hace |
 |---|---|
 | **Al terminar cada respuesta** | Regenera las vistas si hace falta, avisa si hay cambios sin anotar en el log (o, si llevas bitácora, sin entrada de hoy), busca contraseñas coladas y comprueba que no quede ningún `.md` vacío |
 | **Antes de escribir un archivo** | Impide editar a mano las vistas generadas |
 | **Después de cada acción que escribe** | Compara el tamaño de los `.md` y de los JSON con la foto anterior y avisa en el momento si alguno se ha vaciado, ha encogido a menos de la mitad o ha desaparecido |
+| **Al empezar la sesión** | Deja un **candado** con el equipo y la hora, avisa si hay otra sesión viva y pasa el **vigía** de las tareas programadas |
+| **Al cerrar la sesión** | Quita el candado |
 
 El prompt para que Claude los monte está en [`prompts/04-hooks-claude-code.md`](prompts/04-hooks-claude-code.md).
 Quedan configurados en `.claude\settings.local.json`, dentro de la propia carpeta, con esta forma:
@@ -309,10 +317,23 @@ Quedan configurados en `.claude\settings.local.json`, dentro de la propia carpet
 ```json
 {
   "hooks": {
+    "SessionStart": [
+      { "hooks": [ { "type": "command",
+                     "command": "cd \"C:/ruta/a/tu/base\" && py _herramientas/candado.py arrancar",
+                     "timeout": 40 } ] }
+    ],
     "Stop": [
       { "hooks": [ { "type": "command",
                      "command": "cd \"C:/ruta/a/tu/base\" && py _herramientas/cierre_sesion.py",
-                     "timeout": 120 } ] }
+                     "timeout": 120 },
+                   { "type": "command",
+                     "command": "cd \"C:/ruta/a/tu/base\" && py _herramientas/candado.py latido",
+                     "timeout": 20 } ] }
+    ],
+    "SessionEnd": [
+      { "hooks": [ { "type": "command",
+                     "command": "cd \"C:/ruta/a/tu/base\" && py _herramientas/candado.py cerrar",
+                     "timeout": 20 } ] }
     ],
     "PreToolUse": [
       { "matcher": "Write|Edit",
@@ -335,6 +356,9 @@ acceso directo de la Microsoft Store, que no ejecuta nada y falla sin decir nada
 correr sin que nadie lo notara. Se revisan escribiendo `/hooks` en Claude Code, y **conviene hacer una prueba real**:
 vaciar a propósito un `.md` de prueba y comprobar que el aviso sale.
 
+> ⚠️ **Claude no puede cambiar su propia configuración.** Si al pedirle que enganche los hooks se lo deniegan, que te
+> dé el bloque y lo pegas tú en `.claude/settings.local.json`. Es una protección, no un fallo.
+
 ### Escribir sin perder datos
 
 Una regla para los scripts de la base: **ninguno abre un documento para escribir antes de haberlo leído**. En
@@ -350,6 +374,10 @@ pero así no hay que usarla.
 En la aplicación de escritorio de Claude se pueden programar tareas. La que más compensa es **regenerar las vistas
 cada noche y avisar solo si hay algo nuevo**. Termina siempre la instrucción con «si no hay nada, no hagas nada»: si
 no, acaba siendo ruido.
+
+Y que cada tarea **deje un latido**: una línea al empezar y otra al acabar en un registro de la carpeta. Con un
+catálogo de qué debe correr, cada cuánto y con qué tope, un **vigía** avisa al arrancar la sesión de lo que no corrió,
+de lo que se quedó colgado y de lo que terminó con error. Una tarea que falla no avisa sola.
 
 ## 9. Si trabajas desde más de un equipo
 
@@ -370,6 +398,11 @@ Y una regla: **nunca dos sesiones abiertas a la vez en dos equipos.** Si los dos
 vez, el servicio de sincronización guarda uno y crea otro con el nombre del equipo pegado. El prompt de la bitácora está en
 [`prompts/05-bitacora.md`](prompts/05-bitacora.md).
 
+Un **candado de sesión** lo vigila: al arrancar, la sesión apunta en la carpeta qué equipo la tiene y desde cuándo, y
+avisa si hay otra viva. **Avisa y no bloquea**: un candado olvidado *(un equipo que se apagó con la sesión abierta)* no
+debe dejar a nadie sin trabajar, y pasadas unas horas sin señal se da por abandonado. El prompt está al final de
+[`prompts/04-hooks-claude-code.md`](prompts/04-hooks-claude-code.md).
+
 ## 10. Seguridad y privacidad
 
 - **Contraseñas, claves y tokens: nunca en la base.** Van al gestor de contraseñas. La base puede decir dónde están, no
@@ -380,6 +413,10 @@ vez, el servicio de sincronización guarda uno y crea otro con el nombre del equ
   información que no debe pegarse.
 - **Lee lo que Claude pide ejecutar antes de aceptarlo.** Claude Code pide permiso para los comandos; no los apruebes a
   ciegas.
+- **Antes de que algo salga, un filtro.** Si hay cosas que no pueden aparecer en lo que entregas *(un cliente, un
+  proyecto reservado, importes)*, apúntalas en una lista —que es confidencial en sí misma— y que un script **impida
+  escribirlas** en la carpeta de entregables. Una lista no ve lo que se dice con otras palabras: para eso, un
+  subagente revisor que lee el entregable antes de enviarlo y **solo avisa**.
 - **Si usas una nube con historial de versiones**, lo que se estropea se recupera. Pero por eso mismo, lo que no debe
   quedar en ningún sitio no debe escribirse nunca en la carpeta: aunque lo borres, queda en el historial.
 
@@ -408,3 +445,7 @@ Fallos reales de una base como esta. Ninguno dio error: todos aparecieron al ir 
 | Un script abrió un índice para escribir antes de leerlo, lo vació y nadie lo vio en una semana; lo salvó el historial de versiones de la nube | Los cambios en bloque pasan por una utilidad que lee antes y se niega a vaciar, y un hook avisa en el momento |
 | Los hooks llevaban semanas sin ejecutarse: llamaban a `python`, que en ese Windows era el acceso directo de la tienda y fallaba sin decir nada | Llamarlos con `py` y comprobar con `/hooks` que corren de verdad |
 | Lo que se repite no estaba en ningún calendario: los cierres anuales y los envíos mensuales vivían en la memoria de alguien | Un registro de lo recurrente y un calendario anual, mes a mes |
+| Un mismo día hubo dos sesiones abiertas en dos equipos, aunque la regla estaba escrita | Un candado de sesión que avisa al arrancar si hay otra viva |
+| Una tarea programada se quedó «en curso» y nadie lo vio | Cada tarea deja un latido al empezar y al acabar, y un vigía avisa de lo atrasado o colgado |
+| Una propuesta del asistente acabó escrita como decisión de la persona | Cada decisión dice su origen: dicha, confirmada o deducida |
+| El código de un proyecto vivía fuera de la carpeta: en el otro equipo no estaba y había una sola copia | El código, en la carpeta del proyecto; fuera, solo lo que se reconstruye y los secretos |

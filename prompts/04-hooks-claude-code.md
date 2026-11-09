@@ -41,3 +41,36 @@ cumplir las reglas, pero no las sustituyen. Después, comprueba con /hooks que e
 haz una prueba real: con un archivo .md de prueba, vacíalo a propósito y confirma que el aviso
 sale; luego bórralo.
 ```
+
+## Si trabajas desde más de un equipo o tienes tareas programadas
+
+Dos hooks más: un candado para que no haya dos sesiones abiertas a la vez sobre la carpeta y un vigía para las tareas programadas.
+
+```
+Quiero que Claude Code me avise si hay otra sesión abierta sobre esta carpeta y si alguna tarea
+programada no ha corrido.
+
+1. candado.py, con tres órdenes:
+   - arrancar (hook SessionStart): si en .claude/sesion-abierta.json hay otra sesión con señal de
+     hace menos de 8 horas, avisa con su equipo y su hora; si la señal es más vieja, avisa de que
+     quedó abandonada. Después escribe la suya: equipo, identificador de sesión (llega en el JSON de
+     entrada del hook), hora de inicio y hora de la última señal.
+   - latido (hook Stop): refresca la hora de la última señal si el candado es suyo; si otra sesión
+     lo ha cogido, avisa.
+   - cerrar (hook SessionEnd): borra el candado si es suyo.
+   Que avise y no bloquee: un JSON con "systemMessage" para mí y, al arrancar, "additionalContext"
+   para que me lo digas antes de nada. El fichero se escribe en un temporal y se cambia de golpe.
+
+2. latido.py, con tres órdenes: "inicio <proceso>" y "fin <proceso> [ok|error]" añaden una línea a
+   _data/latidos.jsonl (solo se añade, nunca se reescribe); "vigia" lee _data/procesos.json, el
+   catálogo de lo que debe correr (frecuencia, margen, tope de duración, dónde y quién responde), y
+   dice qué está atrasado, qué empezó y no terminó dentro de su tope y qué terminó con error. Que
+   "candado.py arrancar" llame al vigía y añada a su aviso solo lo que falla.
+
+Haz que el script que regenera las vistas deje su latido, y añade a la instrucción de cada tarea
+programada que empiece con "py _herramientas/latido.py inicio <proceso>" y acabe con
+"py _herramientas/latido.py fin <proceso> ok". Engancha los hooks nuevos en
+.claude/settings.local.json con "py"; si no te dejan cambiar tu propia configuración, dame el bloque
+y lo pego yo. Explica en las convenciones qué hace cada uno, y pruébalo: abre una segunda sesión y
+comprueba que el aviso sale.
+```

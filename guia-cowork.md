@@ -845,7 +845,7 @@ proyectos/
 | **La carpeta de originales, para lo transversal** | Contratos y facturas siguen allí; lo de un proyecto, en su carpeta |
 | **La carpeta, solo cuando hace falta** | Un proyecto pequeño es un solo documento; la carpeta llega con los primeros ficheros, y la ficha se parte si pasa de unas 400 líneas |
 | **El estado, en la cabecera de la ficha** | `activo`, `en espera` o `cerrado`: el catálogo agrupa los proyectos por estado y marca los que no lo tienen |
-| **Estado y decisiones, con forma fija** | «Estado y siguiente paso» arriba, en dos líneas; «Decisiones» abajo, una tabla con fecha, qué, por qué y quién que solo crece: una decisión que cambia no se borra, se añade la que la sustituye |
+| **Estado y decisiones, con forma fija** | «Estado y siguiente paso» arriba, en dos líneas; «Decisiones» abajo, una tabla con fecha, qué, por qué y quién que solo crece: una decisión que cambia no se borra, se añade la que la sustituye. Cada decisión dice su **origen**: la dijiste tú, la confirmaste o es una deducción, que queda pendiente de confirmar |
 | **Un proyecto cerrado no se mueve de carpeta** | Se romperían los enlaces: le basta el campo de estado |
 
 Cuando un proyecto desborda una ficha, el estado y las decisiones pasan a ser ficheros propios, `estado.md` y
@@ -861,8 +861,9 @@ proyectos/<proyecto>.md, que dice en el frontmatter para quién es y quién lo c
 siempre coinciden, y su estado (activo, en espera o cerrado); y en el cuerpo, el objetivo, quién
 interviene, los hitos y dos apartados fijos: "Estado y siguiente paso", arriba, en dos líneas, y
 "Decisiones", abajo, una tabla con fecha, qué se decidió, por qué y quién, que solo crece (una
-decisión que cambia no se borra: se añade la que la sustituye). Cuando un proyecto tenga ficheros,
-crea su carpeta proyectos/<proyecto>/
+decisión que cambia no se borra: se añade la que la sustituye). Cada decisión dice su origen: si
+la dije yo, si la confirmé o si es una deducción tuya, que queda pendiente de confirmar. Cuando un
+proyecto tenga ficheros, crea su carpeta proyectos/<proyecto>/
 con dos subcarpetas: fuentes/ para lo que nos llega (propuestas, especificaciones, manuales, actas) y
 entregables/ para lo que generamos. Los entregables llevan la versión en el nombre (-v1, -v2...),
 nunca se sobrescriben, y entregables/index.md es su registro: versión, fecha, qué cambió y a quién
@@ -959,6 +960,9 @@ Instrucción:  Revisa la base siguiendo revision-salud.md y dame un informe, ord
 >    para decirte que no hay novedades.
 > 2. Empieza con **frecuencia manual** y ejecútala a mano una vez. Si el resultado es el que
 >    esperabas, entonces le pones la periodicidad.
+> 3. **Que cada tarea deje rastro.** Pide que al empezar y al terminar apunte una línea en un registro
+>    de la carpeta, y que la revisión de salud avise de la que lleve tiempo sin apuntar: una tarea que
+>    se cuelga no avisa sola.
 
 ---
 
@@ -1077,7 +1081,8 @@ Se guardan **solo las diez últimas**: lo anterior ya está en el log. Y dos reg
    cuando se han tocado documentos y la bitácora no tiene entrada del día.
 2. **Nunca dos sesiones a la vez en dos equipos.** Si los dos escriben el mismo archivo casi a la vez,
    el servicio de sincronización guarda uno y crea una copia con el nombre del equipo
-   *(`log-MIPORTATIL.md`)*.
+   *(`log-MIPORTATIL.md`)*. Si usas Claude Code, un **candado de sesión** te avisa al arrancar de que hay otra
+   abierta *(está en la guía de Claude Code)*.
 
 ### El prompt
 
@@ -1212,3 +1217,25 @@ no prueba que todo esté bien.
 Los vencimientos sí, pero los cierres anuales y los envíos mensuales vivían en la memoria de alguien. → **Un
 registro de lo recurrente y un calendario anual, mes a mes**: se ven con tiempo y no dependen de que alguien se
 acuerde.
+
+**20. Dos sesiones abiertas a la vez, otra vez.**
+La regla de una sola sesión estaba escrita y aun así falló: un mismo día se trabajó en dos equipos, cada uno con su
+sesión abierta. Esa vez no hubo copia en conflicto, pero con código y repositorios dentro de la carpeta el daño puede
+ser mayor. → **Un candado de sesión**: al arrancar, la sesión apunta en la carpeta qué equipo la tiene y desde cuándo,
+y avisa si ya había otra viva. **Avisa y no bloquea**: un candado olvidado no debe dejar a nadie sin trabajar.
+
+**21. Una tarea programada se quedó a medias y nadie lo vio.**
+Se lanzó, se quedó «en curso» esperando un permiso y así siguió. Ninguna tarea avisa de lo que no hace. → **Cada
+tarea deja un latido al empezar y al acabar**, un catálogo dice qué debe correr, cada cuánto y con qué tope, y un
+**vigía** avisa al empezar la sesión de lo atrasado, lo colgado o lo que terminó con error.
+
+**22. Una propuesta del asistente acabó escrita como decisión tuya.**
+El asistente propuso una fórmula, se habló de ella, y en el resumen apareció como lo que habías decidido, sin que lo
+hubieras dicho con tus palabras. → **Cada decisión dice su origen**: la dijiste, la confirmaste o es una deducción, que
+queda pendiente hasta que la confirmes.
+
+**23. Lo útil guardado fuera de la carpeta no viaja.**
+El código de un proyecto vivía en otra carpeta del equipo: desde el otro equipo no estaba, y solo había una copia. →
+**El código de un proyecto vive en la carpeta del proyecto**; fuera solo va lo que se reconstruye *(entornos,
+dependencias)* y **los secretos, que nunca van a la nube sincronizada**. Y con un repositorio dentro de la carpeta
+sincronizada, una sola sesión a la vez deja de ser un consejo.

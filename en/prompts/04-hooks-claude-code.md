@@ -41,3 +41,38 @@ enforce the rules but don't replace them. Then check with /hooks that they are r
 run a real test: with a test .md file, empty it on purpose and confirm that the warning shows up;
 then delete it.
 ```
+
+## If you work from more than one computer or have scheduled tasks
+
+Two more hooks: a lock so that there are never two sessions open on the folder at once, and a watchdog for the scheduled tasks.
+
+```
+I want Claude Code to warn me if there is another session open on this folder and if any scheduled
+task has not run.
+
+1. session_lock.py, with three commands:
+   - start (SessionStart hook): if .claude/open-session.json holds another session with a signal
+     less than 8 hours old, warn me with its computer and its time; if the signal is older, warn that
+     it was left abandoned. Then write its own: computer, session identifier (it comes in the hook's
+     input JSON), start time and time of the last signal.
+   - beat (Stop hook): refresh the time of the last signal if the lock is its own; if another session
+     has taken it, warn.
+   - close (SessionEnd hook): delete the lock if it is its own.
+   It should warn and not block: a JSON with "systemMessage" for me and, at start-up,
+   "additionalContext" so that you tell me before anything else. The file is written to a temporary
+   file and swapped in one go.
+
+2. heartbeat.py, with three commands: "start <process>" and "end <process> [ok|error]" append a line
+   to _data/heartbeats.jsonl (it is only appended to, never rewritten); "watch" reads
+   _data/processes.json, the catalog of what must run (frequency, margin, duration limit, where and
+   who is responsible), and says what is late, what started and did not finish within its limit and
+   what ended with an error. Have "session_lock.py start" call the watchdog and add to its warning
+   only what is failing.
+
+Make the script that regenerates the views leave its heartbeat, and add to the instruction of each
+scheduled task that it starts with "py _tools/heartbeat.py start <process>" and ends with
+"py _tools/heartbeat.py end <process> ok". Hook the new hooks up in .claude/settings.local.json
+with "py"; if you are not allowed to change your own configuration, give me the block and I will
+paste it. Explain in the conventions what each one does, and test it: open a second session and
+check that the warning shows up.
+```
