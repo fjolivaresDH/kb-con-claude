@@ -79,6 +79,15 @@ aquí, con reglas de trabajo que Claude aplica a cada dato:
 | **¿Es lo vigente?** | `status`: borrador, estable u obsoleto | Una sola fuente por tema; lo superado se marca, y `log.md` dice qué cambió y cuándo |
 | **¿Lo contradice algo?** | — | Si un dato nuevo choca con uno guardado, se anotan los dos con su origen en vez de elegir en silencio |
 
+## De dónde sale: el libro
+
+Cómo llegué a esta base, y lo que hay que saber antes de meter datos de trabajo en una IA, lo cuento en
+**[No es ninguna tonterIA](https://noesningunatonteria.com/)**, un libro para cualquiera que trabaje en una empresa, sin
+necesidad de ser técnico. La base de conocimiento está en el capítulo 11. También está
+[en inglés](https://ainolaughingmatter.com/).
+
+No hace falta leerlo para usar esta guía: aquí está el método completo.
+
 ## Propón mejoras
 
 Esto sale de una base real y se mejora con lo que aporte cada uno: una regla que sobra, un ejemplo que falta, una

@@ -80,6 +80,15 @@ each document; here, with working rules that Claude applies to each fact:
 | **Is it the current one?** | `status`: draft, stable or obsolete | One source per topic; whatever is superseded is marked, and `log.md` says what changed and when |
 | **Does anything contradict it?** | — | If a new fact clashes with a stored one, both are written down with their source instead of choosing silently |
 
+## Where it comes from: the book
+
+How I got to this base, and what you need to know before putting work data into an AI, is in
+**[AI: No Laughing Matter](https://ainolaughingmatter.com/)**, a book for anyone who works in a company, no technical
+background needed. The knowledge base is in chapter 11. It is also available
+[in Spanish](https://noesningunatonteria.com/).
+
+You don't need to read it to use this guide: the whole method is here.
+
 ## Suggest improvements
 
 This comes from a real base and gets better with what each person brings: a rule that is not needed, an example
