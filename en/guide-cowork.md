@@ -11,8 +11,16 @@ scattered across emails, folders, spreadsheets, different applications and, abov
 heads. None of those pieces is wrong on its own; the problem is the sum: **nobody has the full
 picture**, and rebuilding it costs more than the work you actually wanted to do.
 
-Many knowledge bases are started with enthusiasm and abandoned for the same reason: **keeping a knowledge base
-up to date is work that nobody has time to do**.
+### Why people stop using them
+
+You have probably tried it already with spreadsheets, documents, OneNote or loose notes, and ended up not using
+them. It is not a lack of willpower. All those tools ask the same of you: **to remember a fixed structure**. Which
+document each thing went in, which tab, what name you saved it under last time. And then, to keep it up to date, which
+is work that nobody has time to do.
+
+A conversation, on the other hand, takes almost no effort. You write what happened as you would tell a colleague, and
+that is it. This method comes from there: **the structure still exists, but you are not the one who has to remember
+it**.
 
 ### The goal
 

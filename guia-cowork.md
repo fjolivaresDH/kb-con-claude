@@ -12,8 +12,15 @@ todo, en la cabeza de las personas. Ninguna de esas piezas está mal por separad
 suma: **nadie tiene la foto completa**, y reconstruirla cuesta más que el trabajo que se quería
 hacer.
 
-Muchas bases de conocimiento se empiezan con ganas y se abandonan por lo mismo: **mantener al día una base de
-conocimiento es un trabajo que nadie tiene tiempo de hacer**.
+### Por qué se dejan de usar
+
+Seguro que ya lo has intentado con hojas de Excel, documentos, OneNote o notas sueltas, y que has terminado por no
+usarlo. No es falta de voluntad. Todas esas herramientas te piden lo mismo: **recordar una estructura fija**. En qué
+documento iba cada cosa, en qué pestaña, con qué nombre lo guardaste la otra vez. Y después, mantenerla al día, que es
+un trabajo que nadie tiene tiempo de hacer.
+
+Una conversación, en cambio, casi no cuesta. Escribes lo que ha pasado como se lo contarías a un compañero, y ya está.
+De ahí sale este método: **la estructura sigue existiendo, pero no la tienes que recordar tú**.
 
 ### El objetivo
 
