@@ -1,0 +1,9 @@
+# La lista real, sus temas y el estado son CONFIDENCIALES: nunca se suben.
+confidencialidad.json
+confidencialidad-temas.md
+confidencialidad-estado.json
+.claude/confidencialidad.json
+.claude/confidencialidad-temas.md
+.claude/confidencialidad-estado.json
+*.tmp
+__pycache__/

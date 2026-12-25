@@ -43,6 +43,13 @@ files always say the same thing.
 | [`prompts/05-handoff.md`](en/prompts/05-handoff.md) | If you work from more than one computer |
 | [`prompts/06-projects.md`](en/prompts/06-projects.md) | When you run projects with documents coming in and going out |
 
+## An extra for Claude Code: keep out what must not go out
+
+In [`confidentiality/`](en/confidentiality/README.md) there is a check that **watches what Claude Code writes** in your
+deliverables folders and compares it with **your list of reserved terms**: it blocks what must never go out and warns about what
+depends on who it goes to (an amount, for example). It comes with a **reviewer agent** that looks at what a list cannot see and only
+warns. The list included is an example with made-up data: **yours is never shared**.
+
 ## The idea in three principles
 
 1. **Capture it when it happens**: you tell Claude in the chat, no forms.

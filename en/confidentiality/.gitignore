@@ -1,0 +1,9 @@
+# The real list, its topics and the state are CONFIDENTIAL: they are never uploaded.
+confidencialidad.json
+confidentiality-topics.md
+confidencialidad-estado.json
+.claude/confidencialidad.json
+.claude/confidentiality-topics.md
+.claude/confidencialidad-estado.json
+*.tmp
+__pycache__/

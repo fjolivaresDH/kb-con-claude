@@ -847,6 +847,7 @@ proyectos/
 | **El estado, en la cabecera de la ficha** | `activo`, `en espera` o `cerrado`: el catálogo agrupa los proyectos por estado y marca los que no lo tienen |
 | **Estado y decisiones, con forma fija** | «Estado y siguiente paso» arriba, en dos líneas; «Decisiones» abajo, una tabla con fecha, qué, por qué y quién que solo crece: una decisión que cambia no se borra, se añade la que la sustituye. Cada decisión dice su **origen**: la dijiste tú, la confirmaste o es una deducción, que queda pendiente de confirmar |
 | **Un proyecto cerrado no se mueve de carpeta** | Se romperían los enlaces: le basta el campo de estado |
+| **Con proveedor o datos personales, ficha de cumplimiento** | Lo que siempre hay que revisar y quién firma cada documento, en un solo sitio |
 
 Cuando un proyecto desborda una ficha, el estado y las decisiones pasan a ser ficheros propios, `estado.md` y
 `decisiones.md`, junto a la ficha, y la carpeta lleva sus propias reglas de trabajo. **Solo en ese proyecto**: el
@@ -882,6 +883,29 @@ CLAUDE.md).
 > 💡 **Antes del entregable, un boceto.** Pide a Claude un esquema visual —el dibujo de la arquitectura, el
 > índice de la presentación— y valídalo antes de que genere el documento final. Corregir un boceto cuesta
 > un minuto; rehacer una presentación entera, una tarde.
+
+### Si hay un proveedor o datos personales: la ficha de cumplimiento
+
+Hay tareas que se repiten en casi todos los proyectos con un proveedor o con datos de personas, y que se olvidan
+porque no son el trabajo en sí. Junto a la ficha va un documento, `cumplimiento.md`, con esas tareas en una tabla
+—estado, quién la lleva y fecha— y otra con los documentos que hay que firmar: quién firma por cada parte y quién
+los revisa antes.
+
+```
+Crea una plantilla de ficha de cumplimiento para los proyectos con un proveedor o con datos personales.
+Va en proyectos/<proyecto>/cumplimiento.md y tiene dos tablas. La primera, las tareas que siempre hay
+que revisar, con estado, dueño, fecha y prueba: contrato firmado; encargo del tratamiento de datos;
+otras empresas que subcontrata el proveedor y en qué país; si usa nuestros datos para entrenar una IA;
+evaluación de impacto; registro de actividades; revisión de seguridad; accesos del proveedor, con
+nombre y caducidad; información a los empleados; altas y bajas de usuarios; aviso si hay una brecha;
+y plan de salida, con la devolución y el borrado de los datos. La segunda, los documentos a firmar:
+quién firma por cada parte y quién los revisa antes. Una tarea que no aplica no se borra: se marca
+como "no aplica", con el motivo. "Firmado" se pone solo con el documento firmado guardado. Pregúntame
+qué otras normas nos afectan antes de darla por buena, y no des por cumplido nada que no conste.
+```
+
+No es asesoramiento legal ni una lista completa: sirve para que nada se quede sin mirar. Lo que haya que decidir, lo
+decide quien lleva la parte legal o la protección de datos.
 
 ---
 
@@ -1239,3 +1263,8 @@ El código de un proyecto vivía en otra carpeta del equipo: desde el otro equip
 **El código de un proyecto vive en la carpeta del proyecto**; fuera solo va lo que se reconstruye *(entornos,
 dependencias)* y **los secretos, que nunca van a la nube sincronizada**. Y con un repositorio dentro de la carpeta
 sincronizada, una sola sesión a la vez deja de ser un consejo.
+
+**24. Un control automático que tardaba más de tres minutos.**
+Un control que se lanzaba solo después de cada acción releía cientos de ficheros enteros cada vez. Funcionaba, pero lo
+frenaba todo, y un control así acaba desactivado. → **Lo que corre tras cada acción tiene que tardar un segundo**:
+primero se mira el tamaño y la fecha de cada fichero, y solo se lee lo que ha cambiado.

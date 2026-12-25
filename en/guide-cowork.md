@@ -851,6 +851,7 @@ projects/
 | **The state, in the page header** | `active`, `on hold` or `closed`: the catalog groups the projects by state and flags the ones without one |
 | **Status and decisions, with a fixed shape** | "Status and next step" at the top, in two lines; "Decisions" at the bottom, a table with date, what, why and by whom that only grows: a decision that changes is not deleted, the one that replaces it is added. Each decision states its **origin**: you said it, you confirmed it, or it is a deduction, which stays pending until confirmed |
 | **A closed project does not move folder** | The links would break: the state field is enough |
+| **With a supplier or personal data, a compliance sheet** | What always has to be checked and who signs each document, in one place |
 
 When a project outgrows a single page, the status and the decisions become files of their own, `status.md` and
 `decisions.md`, next to the page, and the folder carries its own working rules. **Only in that project**: a status
@@ -886,6 +887,30 @@ CLAUDE.md).
 > 💡 **Before the deliverable, a sketch.** Ask Claude for a visual outline —a drawing of the architecture, the
 > outline of the presentation— and approve it before it produces the final document. Fixing a sketch takes a
 > minute; redoing a whole presentation, an afternoon.
+
+### If there is a supplier or personal data: the compliance sheet
+
+Some tasks come up in almost every project with a supplier or with people's data, and they get forgotten because
+they are not the work itself. Next to the project sheet goes a document, `compliance.md`, with those tasks in a table
+—status, who is responsible and date— and another with the documents to be signed: who signs for each party and who
+reviews them first.
+
+```
+Create a compliance sheet template for projects with a supplier or with personal data. It goes in
+projects/<project>/compliance.md and has two tables. The first, the tasks that always have to be
+checked, with status, owner, date and proof: signed contract; data processing agreement; other
+companies the supplier subcontracts and in which country; whether it uses our data to train an AI;
+impact assessment; record of processing activities; security review; the supplier's access, named and
+with an expiry date; information for employees; adding and removing users; notice if there is a
+breach; and an exit plan, with the return and deletion of the data. The second, the documents to be
+signed: who signs for each party and who reviews them first. A task that does not apply is not
+deleted: it is marked "not applicable", with the reason. "Signed" is used only when the signed
+document is on file. Ask me which other rules affect us before treating it as final, and do not mark
+as done anything there is no evidence of.
+```
+
+It is not legal advice or a complete list: it is there so that nothing goes unchecked. Whatever needs deciding is
+decided by whoever handles legal matters or data protection.
 
 ---
 
@@ -1247,3 +1272,8 @@ A project's code lived in another folder on the computer: from the other compute
 only one copy. → **A project's code lives in the project's folder**; outside goes only what can be rebuilt
 *(environments, dependencies)* and **secrets, which never go into the synced cloud**. And with a repository inside the
 synced folder, one session at a time stops being a piece of advice.
+
+**24. An automatic check that took more than three minutes.**
+A check that ran by itself after every action re-read hundreds of whole files each time. It worked, but it slowed
+everything down, and a check like that ends up switched off. → **Whatever runs after every action has to take a
+second**: look first at each file's size and date, and read only what has changed.

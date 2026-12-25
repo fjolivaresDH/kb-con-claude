@@ -42,6 +42,13 @@ dicen siempre lo mismo.
 | [`prompts/05-bitacora.md`](prompts/05-bitacora.md) | Si trabajas desde más de un equipo |
 | [`prompts/06-proyectos.md`](prompts/06-proyectos.md) | Cuando llevas proyectos con documentos que llegan y que entregas |
 
+## Un extra para Claude Code: que no salga lo que no debe
+
+En [`confidencialidad/`](confidencialidad/LEEME.md) hay un control que **vigila lo que Claude Code escribe** en las carpetas de
+entregables y lo compara con **tu lista de términos reservados**: bloquea lo que no puede salir nunca y avisa de lo que depende
+de a quién va (un importe, por ejemplo). Trae un **agente revisor** que mira lo que una lista no ve y solo avisa. La lista que viene
+es de ejemplo, con datos inventados: **la tuya no se comparte nunca**.
+
 ## La idea en tres principios
 
 1. **Se captura cuando ocurre**: se le cuenta a Claude en el chat, sin formularios.

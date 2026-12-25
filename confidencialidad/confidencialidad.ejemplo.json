@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "AVISO": "ESTE FICHERO ES SOLO UN EJEMPLO con datos inventados. Tu lista real se guarda como .claude/confidencialidad.json (o donde indiques con CONFIDENCIALIDAD_LISTA) y es CONFIDENCIAL: no se comparte, no se sube a ningún repositorio y no se manda por correo.",
+    "que_hace_cada_seccion": {
+      "vigilar": "Carpetas cuyos ficheros se revisan. Patrones con comodines. Si lo quitas, se vigila solo entregables/.",
+      "no_vigilar": "Excepciones dentro de lo vigilado (por ejemplo, los índices).",
+      "grupos": "Cada grupo es un tema reservado: un id, un nivel (bloquear o avisar), un motivo que se enseña a quien escribe y una lista de patrones (expresiones regulares) que lo detectan.",
+      "permitidos": "Excepciones concretas: este grupo sí puede aparecer en esta ruta. Las decide quien mantiene la lista, y se anotan con motivo y fecha."
+    },
+    "bloquear_o_avisar": "«bloquear» impide escribir el fichero hasta que se quite el término: úsalo para lo que no puede salir nunca. «avisar» deja escribir y lo señala: úsalo para lo que depende del destinatario (por ejemplo, los importes) y debe valorar una persona.",
+    "campos_opcionales_de_un_grupo": {
+      "mayusculas": "true: distingue mayúsculas de minúsculas (útil para siglas cortas que podrían confundirse con una palabra normal).",
+      "resumir": "true: los hallazgos del grupo salen en una sola línea (útil para importes, que son muchos).",
+      "excepto_rutas": "Rutas donde el grupo no se aplica.",
+      "desde": "Fecha AAAA-MM-DD: antes de ella, el bloqueo se queda en aviso (lo que ya salió no se toca)."
+    },
+    "consejo": "Cada patrón es una expresión regular: \\b marca el límite de palabra y \\s un espacio. Para un nombre simple basta escribirlo tal cual. Prueba cada cambio con: py confidencialidad.py revisar <fichero>"
+  },
+  "vigilar": ["**/entregables/**"],
+  "no_vigilar": ["**/index.md"],
+  "grupos": [
+    {
+      "id": "proyecto-reservado",
+      "nivel": "bloquear",
+      "motivo": "El Proyecto Alfa es reservado y no se nombra fuera del equipo que lo lleva",
+      "patrones": ["Proyecto\\s+Alfa", "\\bPA-\\d{3}\\b"]
+    },
+    {
+      "id": "cliente-reservado",
+      "nivel": "bloquear",
+      "motivo": "Cliente Ejemplo S. L. no ha autorizado que se le cite",
+      "patrones": ["Cliente\\s+Ejemplo(\\s+S\\.?\\s?L\\.?)?"]
+    },
+    {
+      "id": "sigla-interna",
+      "nivel": "bloquear",
+      "mayusculas": true,
+      "motivo": "La sigla interna XYZ designa un producto sin anunciar",
+      "patrones": ["\\bXYZ\\b"]
+    },
+    {
+      "id": "importes",
+      "nivel": "avisar",
+      "resumir": true,
+      "motivo": "Un importe no debe salir a terceros salvo petición expresa: valóralo según el destinatario",
+      "patrones": ["\\d{1,3}(?:\\.\\d{3})*(?:,\\d{1,2})?\\s?(?:€|euros|EUR)"],
+      "excepto_rutas": ["**/entregables/internos/**"]
+    },
+    {
+      "id": "tema-con-fecha",
+      "nivel": "bloquear",
+      "desde": "2026-01-01",
+      "motivo": "Término reservado desde el 01/01/2026; en ficheros anteriores solo se avisa",
+      "patrones": ["Iniciativa\\s+Beta"]
+    }
+  ],
+  "permitidos": [
+    {
+      "grupo": "cliente-reservado",
+      "ruta": "**/entregables/cliente-ejemplo/**",
+      "motivo": "Informe que va al propio cliente",
+      "fecha": "2026-01-15"
+    }
+  ]
+}

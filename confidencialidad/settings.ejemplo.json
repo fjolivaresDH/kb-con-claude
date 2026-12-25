@@ -1,0 +1,33 @@
+{
+  "_explicacion": [
+    "Pega solo el apartado «hooks» dentro de .claude/settings.json (se comparte con el equipo) o de .claude/settings.local.json (solo tu equipo). Si ya tienes un apartado «hooks», añade estas dos entradas dentro de él en vez de duplicarlo. Borra este campo «_explicacion».",
+    "WINDOWS: el comando usa «py». Si al ejecutarlo en una terminal «py» no existe, instala Python desde python.org marcando «Add to PATH» y «py launcher». No uses «python»: en Windows puede ser un atajo de la Microsoft Store que no hace nada.",
+    "MAC o LINUX: cambia «py» por «python3» en las dos órdenes.",
+    "Las rutas son relativas a la carpeta del proyecto, que es donde Claude Code se abre. El programa debe estar en _herramientas/confidencialidad.py y la lista en .claude/confidencialidad.json.",
+    "El primero (PreToolUse) BLOQUEA escribir un fichero con lo que no puede salir. El segundo (PostToolUse) revisa los Word, PDF y presentaciones que generan los programas y avisa."
+  ],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py _herramientas/confidencialidad.py pre"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "py _herramientas/confidencialidad.py post"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -22,6 +22,9 @@ PARES = [
     ("prompts/04-hooks-claude-code.md", "en/prompts/04-hooks-claude-code.md"),
     ("prompts/05-bitacora.md", "en/prompts/05-handoff.md"),
     ("prompts/06-proyectos.md", "en/prompts/06-projects.md"),
+    ("confidencialidad/LEEME.md", "en/confidentiality/README.md"),
+    ("confidencialidad/agents/revisor-confidencialidad.md", "en/confidentiality/agents/confidentiality-reviewer.md"),
+    ("confidencialidad/agents/confidencialidad-temas.plantilla.md", "en/confidentiality/agents/confidentiality-topics.template.md"),
 ]
 
 
