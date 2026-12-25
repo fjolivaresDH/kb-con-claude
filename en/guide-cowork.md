@@ -11,13 +11,8 @@ scattered across emails, folders, spreadsheets, different applications and, abov
 heads. None of those pieces is wrong on its own; the problem is the sum: **nobody has the full
 picture**, and rebuilding it costs more than the work you actually wanted to do.
 
-The consequences are always the same:
-
-- **Work gets repeated** that was already done, because it is not recorded anywhere.
-- **Decisions are made on stale data**, without knowing it is stale.
-- **You depend on people**: when someone is away or leaves, what they knew leaves with them.
-- **There is no record of the why**, so decisions get argued again from scratch.
-- And the most expensive one: **problems are found late**, when commitments have already been made.
+Many knowledge bases are started with enthusiasm and abandoned for the same reason: **keeping a knowledge base
+up to date is work that nobody has time to do**.
 
 ### The goal
 
@@ -25,10 +20,27 @@ It is not to document more. It is for information to be **available when it is t
 to be **reliable** and to **not depend on who is in that day**. In one sentence: turn documentation
 from an administrative burden into something that **actually gets consulted**.
 
-The most useful way to picture it is as an **assistant that holds on to what you find hard to
-remember** —what expires in March, which account you use to log in to each service, why that was
-decided, who the contact was— with two differences from a human assistant: **it does not forget**
-and **it leaves a written record** that you can read yourself.
+### Who does the work: an agent
+
+Here, an AI agent does that work. In one sentence: **it is a knowledge base in text files, maintained by an agent. You
+tell it things and you decide. It organizes them, cross-checks them, warns you when something does not add up and,
+when needed, hands part of the work to other agents: one searches, another reviews before anything goes out.**
+
+They are two different things. The base is files, and you can read it without any AI. The agent is the one that reads
+them, writes them and maintains them. That is the difference from what you already know:
+
+| | What happens to what you give it |
+|---|---|
+| **A folder of documents** | It stays as you left it |
+| **Asking an AI about your documents** | It consults them to answer you, but the answer stays in the chat |
+| **A base maintained by an agent** | Whatever is worth keeping is written down, and the next question starts from there |
+
+An example. You give it an invoice. The agent files it, links it to its contract, sees that the amount is not the
+one agreed and tells you. You decide what to do, and the decision is written down with its date.
+
+**And what it does not do.** It makes mistakes, it may take for granted something you have not said, and it does not
+know what you do not tell it. That is why every fact carries its date and its source, and the decisions are yours.
+What you gain is that whatever is written no longer depends on anyone's memory.
 
 ### Three principles
 
@@ -992,6 +1004,24 @@ Instruction:  Review the base following health-check.md and give me a report, or
 > 3. **Make every task leave a trace.** Ask it to write a line in a register in the folder when it
 >    starts and when it ends, and have the health check warn about any task that has gone quiet for too
 >    long: a task that hangs does not warn you by itself.
+
+---
+
+## When the base grows: a manager that hands out work
+
+One agent is enough to start with, and one will take you a long way. Later on it pays for that agent to hand some
+things to others, just as a person would with their team:
+
+| Who it hands the work to | Why |
+|---|---|
+| **One that only searches** | It uses a cheaper, faster model, and it cannot write: it cannot spoil anything |
+| **One that only reviews** | It did not write the text, so it sees what the author misses. It warns, it does not correct |
+| **One specialized in a large project** | It knows its rules, and you do not have to explain them every time |
+
+Two ideas matter more than the number of agents: **each one has only the permissions it needs**, and **only one runs
+the base** and answers for what gets written. It is not a team of agents working on their own: you decide, and the
+main one controls the work it hands out. How to create them is in the
+[Claude Code guide](guide-claude-code.md#6-day-to-day).
 
 ---
 

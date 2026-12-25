@@ -4,7 +4,7 @@
 
 How to build, in a folder of text files, a **working knowledge base** that Claude organizes, cross-checks and
 keeps up to date: suppliers, contracts, access details, decisions, procedures and pending items, each fact with its date
-and its source.
+and its source. You tell it things and you decide; Claude does the upkeep, which is the part nobody has time for.
 
 It comes from a real base, used every day for months. What is published here is **the method**:
 the guides, the prompts and what we learned by breaking it. The content of that base is not here, and you don't need it

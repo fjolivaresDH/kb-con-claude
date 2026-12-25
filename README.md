@@ -4,7 +4,7 @@
 
 Cómo montar, en una carpeta de archivos de texto, una **base de conocimiento de trabajo** que Claude ordena, cruza y
 mantiene al día: proveedores, contratos, accesos, decisiones, procedimientos y pendientes, cada dato con su fecha y su
-origen.
+origen. Tú le cuentas las cosas y decides; Claude hace el mantenimiento, que es lo que nadie tiene tiempo de hacer.
 
 Sale de una base real, usada a diario durante meses. Lo que se publica aquí es **el método**:
 las guías, los prompts y lo que aprendimos rompiéndola. El contenido de esa base no está, y no hace falta para montar

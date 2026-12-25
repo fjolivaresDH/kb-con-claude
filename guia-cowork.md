@@ -12,13 +12,8 @@ todo, en la cabeza de las personas. Ninguna de esas piezas está mal por separad
 suma: **nadie tiene la foto completa**, y reconstruirla cuesta más que el trabajo que se quería
 hacer.
 
-Las consecuencias son siempre las mismas:
-
-- **Se repite trabajo** ya hecho, porque no consta en ningún sitio.
-- **Se decide con datos caducados**, sin saber que lo están.
-- **Se depende de personas**: cuando alguien falta o se va, se va con lo que sabía.
-- **No queda rastro del por qué**, así que las decisiones se vuelven a discutir desde cero.
-- Y lo más caro: **los problemas se descubren tarde**, cuando ya hay compromisos tomados.
+Muchas bases de conocimiento se empiezan con ganas y se abandonan por lo mismo: **mantener al día una base de
+conocimiento es un trabajo que nadie tiene tiempo de hacer**.
 
 ### El objetivo
 
@@ -26,10 +21,27 @@ No es documentar más. Es que la información esté **disponible cuando toca dec
 **fiable** y que **no dependa de quién esté ese día**. Dicho en una frase: convertir la
 documentación de una carga administrativa en algo que **se consulta de verdad**.
 
-La forma más útil de imaginarlo es como un **asistente que retiene lo que a ti te cuesta recordar**
-—qué vence en marzo, con qué cuenta se entra a cada servicio, por qué se decidió aquello, quién era
-el contacto— con dos diferencias frente a un asistente humano: **no olvida** y **deja constancia
-escrita** que puedes leer tú mismo.
+### Quién hace el trabajo: un agente
+
+Aquí ese trabajo lo hace un agente de IA. Dicho en una frase: **es una base de conocimiento en archivos de texto que
+mantiene un agente. Tú le cuentas las cosas y decides. Él las ordena, las cruza, te avisa de lo que no cuadra y,
+cuando hace falta, encarga parte del trabajo a otros agentes: uno busca, otro revisa antes de que algo salga.**
+
+Son dos cosas distintas. La base son archivos, y se puede leer sin ninguna IA. El agente es quien los lee, los escribe
+y los mantiene. Esa es la diferencia con lo que ya conoces:
+
+| | Qué pasa con lo que le das |
+|---|---|
+| **Una carpeta de documentos** | Se queda como lo dejaste |
+| **Preguntarle a una IA por tus documentos** | Los consulta para contestarte, pero la respuesta se queda en el chat |
+| **Una base mantenida por un agente** | Lo que vale la pena queda escrito, y la siguiente pregunta parte de ahí |
+
+Un ejemplo. Le pasas una factura. El agente la guarda, la une a su contrato, ve que el importe no es el pactado y te
+lo dice. Tú decides qué hacer, y la decisión queda apuntada con su fecha.
+
+**Y lo que no hace.** Se equivoca, puede dar por hecho algo que no has dicho y no sabe lo que no le cuentas. Por eso
+cada dato lleva su fecha y su origen, y las decisiones son tuyas. Lo que ganas es que lo escrito ya no depende de la
+memoria de nadie.
 
 ### Tres principios
 
@@ -987,6 +999,23 @@ Instrucción:  Revisa la base siguiendo revision-salud.md y dame un informe, ord
 > 3. **Que cada tarea deje rastro.** Pide que al empezar y al terminar apunte una línea en un registro
 >    de la carpeta, y que la revisión de salud avise de la que lleve tiempo sin apuntar: una tarea que
 >    se cuelga no avisa sola.
+
+---
+
+## Cuando la base crezca: un encargado que reparte trabajo
+
+Para empezar basta con un agente, y con uno se llega lejos. Más adelante compensa que ese agente encargue algunas
+cosas a otros, igual que haría una persona con su equipo:
+
+| A quién se lo encarga | Por qué |
+|---|---|
+| **Uno que solo busca** | Usa un modelo más barato y rápido, y no puede escribir: no puede estropear nada |
+| **Uno que solo revisa** | No ha escrito el texto, así que ve lo que el autor pasa por alto. Avisa, no corrige |
+| **Uno especializado en un proyecto grande** | Conoce sus reglas y no hay que contárselas cada vez |
+
+Dos ideas valen más que el número de agentes: **cada uno tiene solo los permisos que necesita**, y **uno solo lleva la
+base** y responde de lo que se escribe. No es un equipo de agentes que trabajan por su cuenta: tú decides y el
+principal controla los encargos. Cómo se crean está en la [guía de Claude Code](guia-claude-code.md#6-el-día-a-día).
 
 ---
 
